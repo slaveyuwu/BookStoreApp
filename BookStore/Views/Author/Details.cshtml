@@ -1,0 +1,25 @@
+﻿@model BookStore.Models.AuthorModel
+
+@{
+    ViewData["Title"] = "Author Details";
+}
+
+<h1>@ViewData["Title"] for <b><i>@Model.FullName</i></b></h1>
+<hr />
+
+<div class="mb-3">
+    <p><strong>Birth Date:</strong> @(Model.BirthDate?.ToString("yyyy-MM-dd") ?? "Unknown")</p>
+    <p><strong>Nationality:</strong> @(Model.Nationality ?? "Unknown")</p>
+    <p><strong>Email:</strong> @(Model.Email ?? "N/A")</p>
+    <p><strong>Website:</strong> @(Model.Website ?? "N/A")</p>
+    <p><strong>Status:</strong> @(Model.IsActive ? "Active" : "Inactive")</p>
+    <p><strong>Number of Books:</strong> @(Model.Books?.Count ?? 0)</p>
+</div>
+
+<hr />
+@if (User.IsInRole("admin"))
+{
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+}
+<a asp-action="Index" class="btn btn-secondary">Back</a> •
+<a asp-action="AuthorBooks" asp-route-id="@Model.Id" class="btn btn-secondary">View Author's Books</a>

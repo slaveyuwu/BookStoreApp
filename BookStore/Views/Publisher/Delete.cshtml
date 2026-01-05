@@ -1,0 +1,26 @@
+﻿@model BookStore.Models.PublisherModel
+
+@{
+    ViewData["Title"] = "Delete Publisher";
+    var booksCount = Model.Books?.Count ?? 0;
+}
+
+<h1>@ViewData["Title"]</h1>
+<h3>Are you sure you want to delete publisher <b><i>@Model.Name</i></b>?</h3>
+<hr />
+
+<div class="mb-3">
+    <p><strong>City</strong>: @Model.City</p>
+    <p><strong>Country</strong>: @Model.Country</p>
+    <p><strong>Email</strong>: @(Model.Email ?? "N/A")</p>
+    <p><strong>Website</strong>: @(Model.Website ?? "N/A")</p>
+    <p><strong>Status</strong>: @(Model.IsActive ? "Active" : "Inactive")</p>
+    <p><strong>Number of Books Published</strong>: @booksCount</p>
+</div>
+
+<hr />
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>

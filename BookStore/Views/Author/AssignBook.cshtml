@@ -1,0 +1,29 @@
+﻿@model BookStore.Models.BookModel
+
+@{
+    ViewData["Title"] = "Assign Book to Author";
+    var authorId = ViewBag.AuthorId;
+    var books = ViewBag.Books as List<BookStore.Models.BookModel>;
+}
+
+<h1>@ViewData["Title"]</h1>
+<hr />
+
+<form asp-action="AssignBook" method="post">
+    <input type="hidden" name="authorId" value="@authorId" />
+
+    <div class="form-group">
+        <label>Select Book</label>
+        <select class="form-control" name="bookId" required>
+            <option value="">-- Select Book --</option>
+            @foreach (var book in   books)
+            {
+                <option value="@book.Id">@book.Title (by @(book.Author?.FullName ?? "Unknown"))</option>
+            }
+        </select>
+    </div>
+
+    <br /><hr />
+    <button type="submit" class="btn btn-primary">Assign</button>
+    <a asp-action="Details" asp-route-id="@authorId" class="btn btn-secondary">Back</a>
+</form>

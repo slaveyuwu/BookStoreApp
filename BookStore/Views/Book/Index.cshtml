@@ -1,0 +1,89 @@
+﻿@model IEnumerable<BookStore.Models.BookModel>
+@using BookStore.Models
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Books";
+
+    string selectedTitle = ViewBag.SelectedTitle as string;
+    Genre? selectedGenre = ViewBag.SelectedGenre as Genre?;
+}
+
+<h1>@ViewData["Title"]</h1>
+<hr />
+
+<div class="d-flex align-items-center mb-3 gap-3">
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Create" class="btn btn-primary">Add New Book</a>
+        <span> | </span>
+    }
+
+    <form method="get" asp-action="Index" class="d-flex align-items-center gap-2">
+        <!-- Filter by Title -->
+        <input type="text"
+               name="title"
+               class="form-control"
+               placeholder="Title..."
+               value="@selectedTitle" />
+
+        <!-- Filter by Genre -->
+        <select name="genre" class="form-select">
+            <option value="">All Genres</option>
+            @foreach (Genre genre in Enum.GetValues(typeof(Genre)))
+            {
+                <option value="@genre" selected="@(selectedGenre == genre)">@genre</option>
+            }
+        </select>
+
+        <button type="submit" class="btn btn-success">Search</button>
+    </form>
+</div>
+<hr />
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">No books found.</div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Publisher</th>
+                <th>Genre</th>
+                <th>Price</th>
+                <th>Publish Date</th>
+                <th>In Stock</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var book in Model)
+            {
+                var authorName = book.Author?.FullName ?? "No author";
+                var publisherName = book.Publisher?.Name ?? "No publisher";
+                <tr>
+                    <td>@book.Title</td>
+                    <td>@authorName</td>
+                    <td>@publisherName</td>
+                    <td>@book.Genre</td>
+                    <td>$@book.Price.ToString("F2")</td>
+                    <td>@book.PublishDate.ToString("yyyy-MM-dd")</td>
+                    <td>@(book.InStock ? "✓" : "✗")</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@book.Id" class="btn btn-sm btn-info">Details</a>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <span> | </span>
+                            <a asp-action="Edit" asp-route-id="@book.Id" class="btn btn-sm btn-primary">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@book.Id" class="btn btn-sm btn-danger">Delete</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

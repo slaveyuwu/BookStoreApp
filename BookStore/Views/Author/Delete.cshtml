@@ -1,0 +1,25 @@
+﻿@model BookStore.Models.AuthorModel
+
+@{
+    ViewData["Title"] = "Delete Author";
+}
+
+<h1>@ViewData["Title"]</h1>
+<h3>Are you sure you want to delete author <b><i>@Model.FullName</i></b>?</h3>
+<hr />
+
+<div>
+    <p><strong>Birth Date:</strong> @(Model.BirthDate?.ToString("yyyy-MM-dd") ?? "Unknown")</p>
+    <p><strong>Nationality:</strong> @(Model.Nationality ?? "Unknown")</p>
+    <p><strong>Email:</strong> @(Model.Email ?? "N/A")</p>
+    <p><strong>Website:</strong> @(Model.Website ?? "N/A")</p>
+    <p><strong>Status:</strong> @(Model.IsActive ? "Active" : "Inactive")</p>
+    <p><strong>Number of Books:</strong> @(Model.Books?.Count ?? 0)</p>
+</div>
+
+<hr />
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>

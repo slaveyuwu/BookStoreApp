@@ -1,0 +1,61 @@
+﻿@model BookStore.Models.BookModel
+
+@{
+    ViewData["Title"] = "Edit Book";
+}
+
+<h1>@ViewData["Title"] <b><i>@Model.Title</i></b></h1>
+<hr />
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group mb-2">
+        <label asp-for="Title"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-2">
+        <label>Author</label>
+        <select asp-for="AuthorId" class="form-select" asp-items="ViewBag.Authors">
+            <option value="">No Author</option>
+        </select>
+    </div>
+
+    <div class="form-group mb-2">
+        <label>Publisher</label>
+        <select asp-for="PublisherId" class="form-select" asp-items="ViewBag.Publishers">
+            <option value="">No Publisher</option>
+        </select>
+    </div>
+
+    <div class="form-group mb-2">
+        <label asp-for="Genre"></label>
+        <select asp-for="Genre" class="form-select" asp-items="Html.GetEnumSelectList<BookStore.Models.Genre>()"></select>
+        <span asp-validation-for="Genre" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-2">
+        <label asp-for="Price"></label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-2">
+        <label asp-for="PublishDate"></label>
+        <input asp-for="PublishDate" type="date" class="form-control" />
+        <span asp-validation-for="PublishDate" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-2 form-check">
+        <input asp-for="InStock" class="form-check-input" />
+        <label asp-for="InStock" class="form-check-label">In Stock</label>
+    </div>
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <br /><hr />
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>

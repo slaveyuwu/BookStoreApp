@@ -1,0 +1,28 @@
+﻿@model BookStore.Models.BookModel
+
+@{
+    var authorName = Model.Author?.FullName ?? "No Author Assigned";
+    var publisherName = Model.Publisher?.Name ?? "No Publisher Assigned";
+    ViewData["Title"] = "Delete Book";
+}
+
+<h1>@ViewData["Title"]</h1>
+<h3>Are you sure you want to delete book <b><i>@Model.Title</i></b>?</h3>
+<hr />
+
+<div>
+    <p><strong>Title</strong>: @Model.Title</p>
+    <p><strong>Author</strong>: @authorName</p>
+    <p><strong>Publisher</strong>: @publisherName</p>
+    <p><strong>Genre</strong>: @Model.Genre</p>
+    <p><strong>Price</strong>: $@Model.Price.ToString("F2")</p>
+    <p><strong>Publish Date</strong>: @Model.PublishDate.ToString("yyyy-MM-dd")</p>
+    <p><strong>In Stock</strong>: @(Model.InStock ? "Yes" : "No")</p>
+</div>
+
+<hr />
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>

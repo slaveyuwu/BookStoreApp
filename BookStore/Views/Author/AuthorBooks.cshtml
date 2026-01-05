@@ -1,0 +1,46 @@
+﻿@model List<BookStore.Models.BookModel>
+
+@{
+    ViewData["Title"] = "Books by Author";
+    var authorName = ViewBag.AuthorName;
+}
+
+<h1>@ViewData["Title"]: <b><i>@authorName</i></b></h1>
+<hr />
+
+@if (Model.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Publisher</th>
+                <th>Genre</th>
+                <th>Price</th>
+                <th>Publish Date</th>
+                <th>In Stock</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var book in Model)
+            {
+                <tr>
+                    <td>@book.Title</td>
+                    <td>@(book.Publisher?.Name ?? "No publisher")</td>
+                    <td>@book.Genre</td>
+                    <td>$@book.Price.ToString("F2")</td>
+                    <td>@book.PublishDate.ToString("yyyy-MM-dd")</td>
+                    <td>@(book.InStock ? "✓" : "✗")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-warning">No books found for this author.</div>
+}
+
+<br />
+<hr />
+<a asp-action="Index" class="btn btn-secondary">Back to Authors</a>

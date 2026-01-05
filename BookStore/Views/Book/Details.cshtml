@@ -1,0 +1,24 @@
+﻿@model BookStore.Models.BookModel
+
+@{
+    var authorName = Model.Author?.FullName ?? "No Author Assigned";
+    var publisherName = Model.Publisher?.Name ?? "No Publisher Assigned";
+    ViewData["Title"] = "Book Details";
+}
+
+<h1>@ViewData["Title"] for <b><i>@Model.Title</i></b></h1>
+<hr />
+
+<p><strong>Author</strong>: @authorName</p>
+<p><strong>Publisher</strong>: @publisherName</p>
+<p><strong>Genre</strong>: @Model.Genre</p>
+<p><strong>Price</strong>: $@Model.Price.ToString("F2")</p>
+<p><strong>Publish Date</strong>: @Model.PublishDate.ToString("yyyy-MM-dd")</p>
+<p><strong>In Stock</strong>: @(Model.InStock ? "Yes" : "No")</p>
+
+<hr />
+@if (User.IsInRole("admin"))
+{
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+}
+<a asp-action="Index" class="btn btn-secondary">Back</a>

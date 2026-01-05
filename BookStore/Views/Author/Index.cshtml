@@ -1,0 +1,91 @@
+﻿@model IEnumerable<BookStore.Models.AuthorModel>
+
+@{
+    ViewData["Title"] = "Authors";
+    string selectedName = ViewBag.SelectedName as string;
+    string selectedNationality = ViewBag.SelectedNationality as string;
+}
+
+<h1>@ViewData["Title"]</h1>
+<hr />
+
+<div class="d-flex align-items-center mb-3 gap-3">
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Create" class="btn btn-primary">Add New Author</a>
+        <span> | </span>
+    }
+
+    <form method="get" asp-action="Index" class="d-flex align-items-center gap-2">
+        <!-- Filter by Name -->
+        <input type="text"
+               name="name"
+               class="form-control"
+               placeholder="Author name..."
+               value="@selectedName" />
+
+        <!-- Filter by Nationality -->
+        <input type="text"
+               name="nationality"
+               class="form-control"
+               placeholder="Nationality..."
+               value="@selectedNationality" />
+
+        <button type="submit" class="btn btn-success">Search</button>
+    </form>
+</div>
+
+<hr />
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">No authors found.</div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Full Name</th>
+                <th>Nationality</th>
+                <th>Birth Date</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Books Count</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var author in Model)
+            {
+                <tr>
+                    <td>@author.FullName</td>
+                    <td>@(author.Nationality ?? "Unknown")</td>
+                    <td>@(author.BirthDate?.ToString("yyyy-MM-dd") ?? "Unknown")</td>
+                    <td>@(author.Email ?? "N/A")</td>
+                    <td>
+                        @if (author.IsActive)
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Inactive</span>
+                        }
+                    </td>
+                    <td>@(author.Books?.Count ?? 0)</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@author.Id" class="btn btn-sm btn-info">Details</a>
+                        <a asp-action="AuthorBooks" asp-route-id="@author.Id" class="btn btn-sm btn-info">View Books</a>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <span> | </span>
+                            <a asp-action="Edit" asp-route-id="@author.Id" class="btn btn-sm btn-warning">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@author.Id" class="btn btn-sm btn-danger">Delete</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

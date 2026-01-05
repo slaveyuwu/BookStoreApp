@@ -1,0 +1,25 @@
+﻿@model BookStore.Models.PublisherModel
+
+@{
+    ViewData["Title"] = "Publisher Details";
+    var booksCount = Model.Books?.Count ?? 0;
+}
+
+<h1>@ViewData["Title"] for <b><i>@Model.Name</i></b></h1>
+<hr />
+
+<div class="mb-3">
+    <p><strong>City</strong>: @Model.City</p>
+    <p><strong>Country</strong>: @Model.Country</p>
+    <p><strong>Email</strong>: @(Model.Email ?? "N/A")</p>
+    <p><strong>Website</strong>: @(Model.Website ?? "N/A")</p>
+    <p><strong>Status</strong>: @(Model.IsActive ? "Active" : "Inactive")</p>
+    <p><strong>Number of Books Published</strong>: @booksCount</p>
+</div>
+
+<hr />
+@if (User.IsInRole("admin"))
+{
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+}
+<a asp-action="Index" class="btn btn-secondary">Back</a>
